@@ -1,0 +1,436 @@
+/* 1. Global sozlamalar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+}
+    .voxetv-box {
+        height: 50px;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .voxetv-box svg {
+        height: 100%;
+    }
+
+    /* NUQTA ANIMATSIYASI */
+    .moving-dot {
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    /* Logotip ustiga sichqoncha borganda nuqta 125 dan 100 ga siljiydi */
+    .voxetv-box:hover .moving-dot {
+        cx: 100; 
+        fill: #E50914; /* Rangini ham o'zgartirsa bo'ladi (ixtiyoriy) */
+    }
+
+    /* Logotip ramkasi ham qizarishi uchun */
+    .voxetv-box:hover rect:nth-of-type(1) {
+        stroke: #E50914;
+        transition: 0.3s;
+    }
+
+nav{
+    height:70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #5f21f0;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #f51313;
+}
+
+/* Google Fonts ulaymiz (ixtiyoriy, chiroyli chiqishi uchun) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+.main-header {
+    width: 100%;
+    height: 80px;
+    background: rgba(0, 0, 0, 0.8); /* Qora shaffof fon */
+    backdrop-filter: blur(12px);    /* Orqa fonni xira qilish (Blur effekt) */
+    -webkit-backdrop-filter: blur(12px);
+    position: fixed;               /* Tepada qotib turishi uchun */
+    top: 0;
+    left: 0;
+    z-index: 1000;                 /* Boshqa elementlardan ustun turishi uchun */
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: 'Poppins', sans-serif;
+}
+
+.header-container {
+    width: 90%;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo stili */
+.logo {
+    font-size: 40px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    color: #ff0000;
+    cursor: pointer;
+}
+
+/* Menyular stili */
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-menu ul li a {
+    text-decoration: none;
+    color: #bbb;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-menu ul li a:hover {
+    color: #ff0000;
+    text-shadow: 0 0 10px rgba(245, 240, 240, 0.5);
+}
+
+/* Header dizayni */
+.hero-header {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Ekran bo'yi bilan teng */
+    /* Siz bergan rasm manzili */
+    background-image: url('https://a.ltrbxd.com/resized/sm/upload/vi/ms/z2/gw/inception-1200-1200-675-675-crop-000000.jpg?v=7e41f271da');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effekti */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Rasmni biroz xiralashtirish va qoraytirish */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+    z-index: 1;
+}
+
+/* Kontent stili */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: #cc0303;
+    padding: 0 15px;
+}
+
+.hero-content h1 {
+    font-size: clamp(50px, 10vw, 90px); /* Ekran o'lchamiga qarab o'zgaradi */
+    font-weight: 900;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 20px;
+    font-weight: 300;
+    color: #ddd;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+/* Tugma */
+.btn-danger {
+    padding: 15px 45px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: #ff0000;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.btn-danger:hover {
+    background-color: #ffffff;
+    color: #000;
+    box-shadow: 0 0 30px rgba(248, 197, 197, 0.541);
+}
+
+/* Pastga ishora (VAP) */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.6);
+    font-size: 35px;
+    z-index: 2;
+    animation: bounceIndicator 2s infinite;
+}
+
+@keyframes bounceIndicator {
+    0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+    40% {transform: translateX(-50%) translateY(-15px);}
+    60% {transform: translateX(-50%) translateY(-7px);}
+}
+
+/* 4. Filmlar grid tizimi */
+.movies-wrapper {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.movies-wrapper h2 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.sub-text {
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.movie-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* 5. CARD DIZAYNI (Glassmorphism + Blur) */
+.movie-card {
+    width: 300px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px); /* Xira qilish */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.6s;
+}
+
+.movie-grid {
+    display: flex;          /* Cardlarni yonma-yon qiladi */
+    flex-wrap: wrap;       /* Ekran yetmaganda cardlarni pastki qatorga tushiradi */
+    justify-content: center; /* Cardlarni markazga tekislaydi */
+    gap: 30px;             /* Cardlar orasidagi masofa */
+    padding: 40px 20px;
+    width: 100%;
+    max-width: 1400px;     /* Sayt juda kengayib ketmasligi uchun */
+    margin: 0 auto;        /* Konteynerni o'rtaga oladi */
+}
+
+.movie-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 20px;
+    text-align: left;
+}
+
+.card-info h3 {
+    margin-bottom: 5px;
+    font-size: 18px;
+}
+
+.card-info p {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* 6. Ko'rish tugmasi */
+.play-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff0000;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.play-btn:hover {
+    background-color: #ffffff;
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+/* Footer asosiy stili */
+.site-footer {
+    background-color: #080808;
+    color: #fff;
+    padding: 70px 0 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* 3 ta ustun */
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+/* Brend qismi */
+.footer-brand .logo {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.footer-brand p {
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* Ijtimoiy tarmoqlar */
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: #0056ff; /* Ko'k rang */
+    transform: translateY(-5px);
+}
+
+/* Havolalar (Menyu) */
+.footer-links h3, .footer-contact h3 {
+    font-size: 18px;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.footer-links h3::after, .footer-contact h3::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: #0056ff;
+}
+
+.footer-links ul, .footer-contact ul {
+    list-style: none;
+}
+
+.footer-links ul li, .footer-contact ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links ul li a, .footer-contact ul li a {
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links ul li a:hover, .footer-contact ul li a:hover {
+    color: #fff;
+    padding-left: 8px;
+}
+
+/* Eng pastki qism */
+.footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-bottom p {
+    color: #555;
+    font-size: 13px;
+}
+
+/* Mobil qurilmalar uchun */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* Hammasi bir qator bo'lib qoladi */
+        text-align: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+    
+    .footer-links h3::after, .footer-contact h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
