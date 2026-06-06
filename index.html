@@ -3,31 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VOXE TV - 9 ta sara film</title>
+    <title>VOXE TV - eng sara film</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .card-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .like-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #2e2e2e;
+            border: 1.5px solid #444;
+            border-radius: 999px;
+            padding: 6px 14px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .like-box:hover { background: #3a3a3a; }
+        .like-box:active { transform: scale(0.95); }
+
+        .like-box i {
+            font-size: 16px;
+            color: #aaa;
+            transition: color 0.2s, transform 0.15s;
+        }
+
+        .like-box.liked i {
+            color: #e63946;
+            transform: scale(1.2);
+        }
+
+        .like-count {
+            font-size: 14px;
+            color: #ccc;
+            min-width: 16px;
+        }
+
+        .like-box.liked .like-count { color: #fff; }
+    </style>
 </head>
 <body>
     <div class="header-container">
-<div class="voxetv-box">
-    <svg viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg">
-        <path d="M10 20 L35 70 L60 20" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-        
-        <rect x="75" y="32" width="75" height="38" rx="19" fill="none" stroke="white" stroke-width="8"/>
-        <circle class="moving-dot" cx="125" cy="51" r="9" fill="white"/>
-        
-        <path d="M165 32 L200 70 M200 32 L165 70" fill="none" stroke="white" stroke-width="9" stroke-linecap="round"/>
-        
-        <path d="M215 32 L250 32 M215 51 L245 51 M215 70 L250 70 M215 32 L215 70" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-        
-        <g transform="translate(255, 42)">
-            <rect width="40" height="30" rx="2" fill="#E50914"/>
-            <path d="M6 8 L18 8 M12 8 L12 22" stroke="white" stroke-width="5" fill="none"/>
-            <path d="M22 8 L28 22 L34 8" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-    </svg>
-</div>
-
+        <div class="voxetv-box">
+            <svg viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 20 L35 70 L60 20" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="75" y="32" width="75" height="38" rx="19" fill="none" stroke="white" stroke-width="8"/>
+                <circle class="moving-dot" cx="125" cy="51" r="9" fill="white"/>
+                <path d="M165 32 L200 70 M200 32 L165 70" fill="none" stroke="white" stroke-width="9" stroke-linecap="round"/>
+                <path d="M215 32 L250 32 M215 51 L245 51 M215 70 L250 70 M215 32 L215 70" fill="none" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                <g transform="translate(255, 42)">
+                    <rect width="40" height="30" rx="2" fill="#E50914"/>
+                    <path d="M6 8 L18 8 M12 8 L12 22" stroke="white" stroke-width="5" fill="none"/>
+                    <path d="M22 8 L28 22 L34 8" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+            </svg>
+        </div>
         <nav class="nav-menu">
             <ul>
                 <li><a href="#">Movie</a></li>
@@ -39,39 +77,52 @@
     </div>
 
     <header class="hero-header">
-    <div class="hero-overlay"></div>
-    
-    <div class="hero-content">
-        <h1 class="animate-title">VOXE TV</h1>
-        <p class="animate-text">Jangari va fantastik lavhali eng sara filmlar</p>
-        <div class="hero-buttons">
-            <button class="btn-danger">Hozir ko'rish</button>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="animate-title">VOXE TV</h1>
+            <p class="animate-text">Jangari va fantastik lavhali eng sara filmlar</p>
+            <div class="hero-buttons">
+                <button class="btn-danger">Hozir ko'rish</button>
+            </div>
         </div>
-    </div>
-
-    <div class="scroll-indicator">
-        <i class="fa-solid fa-chevron-down"></i>
-    </div>
-</header>
+        <div class="scroll-indicator">
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </header>
 
     <main>
         <section class="movies-wrapper">
             <h2>Eng sara filmlar</h2>
             <p class="sub-text">Haftaning eng ko'p ko'rilgan kinolari</p>
             <div class="movie-grid">
+
                 <div class="movie-card">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwOkZcAFn4Gw0HGIjpqB9IB8kOzUfW5Vhimw&s" alt="Matrix">
                     <div class="card-info">
                         <h3>MATRIX</h3>
-                        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                        <p>"Matrix" falsafasida Neo va Trinitining munosabatlari sovuq va his-tuyg'usiz mashinalar dunyosiga qarshi insoniy tuyg'ularning, ya'ni sevgining g'alabasi sifatida ko'rsatilgan.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <div class="movie-card">
-                    <img src="https://files.itv.uz/uploads/content/poster/2024/12/19/1e3ed07efd0228b8bc5fca65dbc47405-q-700x1002.jpeg" alt="Forsaj">
+                    <img src="https://i.postimg.cc/tCbcZKpF/photo-2026-06-04-17-23-50.jpg" alt="Thomas Shelby">
                     <div class="card-info">
-                        <h3>FORSAJ 9</h3>
-                        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                        <h3>Thomas Shelby</h3>
+                        <p>Tomas Shelbining hayotida bir nechta ayollar paydo bo'lgan bo'lsa-da, uning eng asosiy, chuqur va unutilmas muhabbat qissasi Greys Berjess bilan bog'liq.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -79,23 +130,14 @@
                     <img src="https://m.media-amazon.com/images/M/MV5BODE2NzNhMDctYjUzMC00Y2M5LWI2Y2EtODJkZTFjN2Y5ODlmXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Spider-Man">
                     <div class="card-info">
                         <h3>SPIDER-MAN</h3>
-                        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
-                    </div>
-                </div>
-
-                <div class="movie-card">
-                    <img src="https://m.media-amazon.com/images/M/MV5BMTg1MTY2MjYzNV5BMl5BanBnXkFtZTgwMTc4NTMwNDI@._V1_.jpg" alt="Pantera">
-                    <div class="card-info">
-                        <h3>PANTERA</h3>
-                        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
-                    </div>
-                </div>
-
-                <div class="movie-card">
-                    <img src="https://upload.wikimedia.org/wikipedia/ru/f/fc/Thor_poster.jpg" alt="Thor">
-                    <div class="card-info">
-                        <h3>THOR</h3>
-                        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                        <p>Piter Parkerning o'rgimchak-odam ekanligi butun dunyoga ma'lum bo'lib ketgach, uning va yaqinlarining (MJ va Ned) hayoti ostin-ustun bo'ladi.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -103,7 +145,44 @@
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRool-BnD6ObsBXA5oFg7R6wV6PCMTbm9I0IQ&s" alt="Batman">
                     <div class="card-info">
                         <h3>BATMAN</h3>
-                        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                        <p>Batman ning qo'shni qo'lga kiritgan tajribalari va uning dunyodagi ahamiyati</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/ru/f/fc/Thor_poster.jpg" alt="Thor">
+                    <div class="card-info">
+                        <h3>THOR</h3>
+                        <p>Tor taxtdan voz kechadi, chunki u Asgard qiroli bo'lishdan ko'ra, oddiy hayot kechirishni va Erda Jeyn Foster bilan birga bo'lishni afzal ko'radi.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://images.plex.tv/photo?size=large-1920&scale=1&url=https%3A%2F%2Fmetadata-static.plex.tv%2F8%2Fgracenote%2F8492a9da57e07304e03905a17a50020c.jpg" alt="Knight and Day">
+                    <div class="card-info">
+                        <h3>Knight and Day</h3>
+                        <p>James Bond singari yaxshi o'yinchi va qo'rqinch, hayot va haqiqat o'rtasidagi o'zaro aloqalar</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -111,128 +190,325 @@
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3vQfEcgOvAFPWha4TmSCrfkJbZpUzfX_giQ&s" alt="Iron Man">
                     <div class="card-info">
                         <h3>IRON MAN</h3>
-                        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                        <p>Texnik va mutaxassirlik bilan ishlash, shuningdek, yaxshi odam bo'lishning ahamiyati</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <div class="movie-card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1ylQxJCDkRmlhPcTzBMXenct8rScWPHqvPA&s" alt="Titanik">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1ylQxJCDkRmlhPcTzBMXenct8rScWPHqvPA&s" alt="Inception">
                     <div class="card-info">
                         <h3>Inception</h3>
-                        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                        <p>Qo'rqinch, hayot va haqiqat o'rtasidagi o'zaro aloqalar</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
                     </div>
                 </div>
+
                 <div class="movie-card">
-    <img src="https://m.media-amazon.com/images/M/MV5BZjdkOTU3MDktN2IxOS00OGEyLWFmMjktY2FiMmZkNWIyODZiXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg" alt="Interstellar">
-    <div class="card-info">
-        <h3>INTERSTELLAR</h3>
-        <p>Vaqt va makon osha muhabbat.</p>
-        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
-    </div>
-</div>
+                    <img src="https://m.media-amazon.com/images/M/MV5BZjdkOTU3MDktN2IxOS00OGEyLWFmMjktY2FiMmZkNWIyODZiXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg" alt="Interstellar">
+                    <div class="card-info">
+                        <h3>INTERSTELLAR</h3>
+                        <p>Vaqt va makon osha muhabbat.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-<div class="movie-card">
-    <img src="https://m.media-amazon.com/images/M/MV5BMTU2NjA1ODgzMF5BMl5BanBnXkFtZTgwMTM2MTI4MjE@._V1_.jpg" alt="John Wick">
-    <div class="card-info">
-        <h3>JOHN WICK</h3>
-        <p>Qasos va professional janglar.</p>
-        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
-    </div>
-</div>
+                <div class="movie-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BMTU2NjA1ODgzMF5BMl5BanBnXkFtZTgwMTM2MTI4MjE@._V1_.jpg" alt="John Wick">
+                    <div class="card-info">
+                        <h3>JOHN WICK</h3>
+                        <p>Qasos va professional janglar.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-<div class="movie-card">
-    <img src="https://m.media-amazon.com/images/M/MV5BYmZhZGQzM2MtMWEyZC00YTU1LTk4YTQtMTg3ZjEzM2U1NTkxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Me Before You">
-    <div class="card-info">
-        <h3>Alita</h3>
-        <p>robot qiz</p>
-        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
-    </div>
-</div>
+                <div class="movie-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BYmZhZGQzM2MtMWEyZC00YTU1LTk4YTQtMTg3ZjEzM2U1NTkxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Alita">
+                    <div class="card-info">
+                        <h3>Alita</h3>
+                        <p>robot qiz</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-<div class="movie-card">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYmjTrUJ53W2KvlHdiI5yOa0u6CS3KyVFfDA&s" alt="Gladiator">
-    <div class="card-info">
-        <h3>GLADIATOR</h3>
-        <p>Mardlik va qasos hikoyasi.</p>
-        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
-    </div>
-</div>
+                <div class="movie-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYmjTrUJ53W2KvlHdiI5yOa0u6CS3KyVFfDA&s" alt="Gladiator">
+                    <div class="card-info">
+                        <h3>GLADIATOR</h3>
+                        <p>Mardlik va qasos hikoyasi.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-<div class="movie-card">
-    <img src="https://m.media-amazon.com/images/M/MV5BZDA0OGQxNTItMDZkMC00N2UyLTg3MzMtYTJmNjg3Nzk5MzRiXkEyXkFqcGdeQXVyMjUzOTY1NTc@._V1_.jpg" alt="Avatar">
-    <div class="card-info">
-        <h3>AVATAR</h3>
-        <p>Pandora olamidagi buyuk jang.</p>
-        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
-    </div>
-</div>
+                <div class="movie-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BZDA0OGQxNTItMDZkMC00N2UyLTg3MzMtYTJmNjg3Nzk5MzRiXkEyXkFqcGdeQXVyMjUzOTY1NTc@._V1_.jpg" alt="Avatar">
+                    <div class="card-info">
+                        <h3>AVATAR</h3>
+                        <p>Pandora olamidagi buyuk jang.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-<div class="movie-card">
-    <img src="https://metalunastore.fr/cdn/shop/products/DuneBlu-rayfrontcover_42ef668f-0fa7-4ba3-94cd-369f544a1852_530x@2x.jpg?v=1640691172" alt="Dune">
-    <div class="card-info">
-        <h3>Dune</h3>
-        <p>Arrakis sayyorasi uchun kurashayotgan xonadonlar va yosh Pol Atreydesning taqdiri.</p>
-        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
-    </div>
-</div>
+                <div class="movie-card">
+                    <img src="https://filmartgallery.com/cdn/shop/files/Dune-Vintage-Movie-Poster-Original_badc1a48_5000x.jpg?v=1771978654" alt="Dune">
+                    <div class="card-info">
+                        <h3>Dune</h3>
+                        <p>Arrakis sayyorasi uchun kurashayotgan xonadonlar va yosh Pol Atreydesning taqdiri.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-<div class="movie-card">
-    <img src="https://upload.wikimedia.org/wikipedia/uz/thumb/d/da/Uddalab_bo%CA%BBlmas_topshiriq-Halokatli_badal.jpg/250px-Uddalab_bo%CA%BBlmas_topshiriq-Halokatli_badal.jpg" alt="Mission Impossible">
-    <div class="card-info">
-        <h3>UDDALAB BO'LMAS TOPSHIRIQ</h3>
-        <p>To'xtovsiz harakat va adrenalin.</p>
-        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
-    </div>
-</div>
+                <div class="movie-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/uz/thumb/d/da/Uddalab_bo%CA%BBlmas_topshiriq-Halokatli_badal.jpg/250px-Uddalab_bo%CA%BBlmas_topshiriq-Halokatli_badal.jpg" alt="Mission Impossible">
+                    <div class="card-info">
+                        <h3>UDDALAB BO'LMAS TOPSHIRIQ</h3>
+                        <p>To'xtovsiz harakat va adrenalin.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-<div class="movie-card">
-    <img src="https://m.media-amazon.com/images/S/pv-target-images/5dbdcfa28e9619b99b96f6ffe22c8c2490fb4d3238d773b224096ce9f3393340.jpg" alt="Legend">
-    <div class="card-info">
-        <h3>LEGEND</h3>
-        <p>Londondagi mashhur egizaklar.</p>
-        <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
-    </div>
-</div>
+                <div class="movie-card">
+                    <img src="https://m.media-amazon.com/images/S/pv-target-images/5dbdcfa28e9619b99b96f6ffe22c8c2490fb4d3238d773b224096ce9f3393340.jpg" alt="Legend">
+                    <div class="card-info">
+                        <h3>LEGEND</h3>
+                        <p>Londondagi mashhur egizaklar.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://files.itv.uz/uploads/content/poster/2024/12/19/1e3ed07efd0228b8bc5fca65dbc47405-q-700x1002.jpeg" alt="Forsaj">
+                    <div class="card-info">
+                        <h3>FORSAJ 9</h3>
+                        <p>Dominik Toretto rafiqasi Letti va o'g'li kichik Brayan bilan sokin hayot kechirayotgan bo'ladi.</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa9wm0gxeRKkeB3gKdAEecKPQ8kPEB8PvBGQ&s" alt="Passengers">
+                    <div class="card-info">
+                        <h3>Passengers</h3>
+                        <p>Koinot kemasida muddatidan oldin uyg'onib ketgan ikki yo'lovchi o'rtasidagi go'zal va samimiy sevgi hikoyasi</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BMTg1MTY2MjYzNV5BMl5BanBnXkFtZTgwMTc4NTMwNDI@._V1_.jpg" alt="Pantera">
+                    <div class="card-info">
+                        <h3>PANTERA</h3>
+                        <p>Black Panther ning dunyodagi ahamiyati va uning qo'shni qo'lga kiritgan tajribalari</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://static-assets.artlogic.net/w_680,h_1000,c_lfill/exhibit-e/56d076fc6aa72c8630e65aa7/dbe4cd013b0c1faf1faf9332c030e03c.jpeg" alt="Total Recall">
+                    <div class="card-info">
+                        <h3>Total Recall</h3>
+                        <p>Yaxshi o'yinchi va qo'rqinch, hayot va haqiqat o'rtasidagi o'zaro aloqalar</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTyyqixHQSjBkptkO1lUzrBKYwQnrQAs8lxw&s" alt="Fantastic Beasts">
+                    <div class="card-info">
+                        <h3>Fantastic Beasts</h3>
+                        <p>jangari va fantastik lavhalarga ega bo'lgan film</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BMjM3MjQ1MzkxNl5BMl5BanBnXkFtZTgwODk1ODgyMjI@._V1_FMjpg_UX1000_.jpg" alt="Baby Driver">
+                    <div class="card-info">
+                        <h3>Baby Driver</h3>
+                        <p>jangari va fantastik lavhalarga ega bo'lgan film</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://media.services.cinergy.ch/media/box1600/d8aa8a50df8bd228438e70a6f6b1b96957f7b170.jpg" alt="Focus">
+                    <div class="card-info">
+                        <h3>Focus</h3>
+                        <p>jangari va fantastik lavhalarga ega bo'lgan film</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://institutfrancais.ru/wp-content/uploads/2021/06/alad2-1.jpg" alt="Aladdin">
+                    <div class="card-info">
+                        <h3>Aladdin</h3>
+                        <p>sevgi va jangari, sehrli chiroq filmi</p>
+                        <div class="card-buttons">
+                            <button class="play-btn"><i class="fas fa-play"></i> Ko'rish</button>
+                            <div class="like-box" onclick="toggleLike(this)">
+                                <i class="fa-regular fa-heart"></i>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
     </main>
 
     <footer class="site-footer">
-    <div class="footer-container">
-        <div class="footer-brand">
-            <h2 class="logo">VOXE TV</h2>
-            <p>Sifatli filmlar va unutilmas his-tuyg'ular maskani. Eng so'nggi premyeralarni biz bilan birga kuzatib boring.</p>
-            <div class="social-icons">
-                <a href="#"><i class="fab fa-telegram"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-                <a href="#"><i class="fab fa-facebook"></i></a>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2 class="logo">VOXE TV</h2>
+                <p>Sifatli filmlar va unutilmas his-tuyg'ular maskani. Eng so'nggi premyeralarni biz bilan birga kuzatib boring.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="#">Katalog</a></li>
+                    <li><a href="#">Janrlar</a></li>
+                    <li><a href="#">Yangi kinolar</a></li>
+                    <li><a href="#">Biz haqimizda</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Yordam</h3>
+                <ul>
+                    <li><a href="#">Savollar (FAQ)</a></li>
+                    <li><a href="#">Aloqa</a></li>
+                    <li><a href="#">Maxfiylik siyosati</a></li>
+                </ul>
             </div>
         </div>
-
-        <div class="footer-links">
-            <h3>Menyu</h3>
-            <ul>
-                <li><a href="#">Katalog</a></li>
-                <li><a href="#">Janrlar</a></li>
-                <li><a href="#">Yangi kinolar</a></li>
-                <li><a href="#">Biz haqimizda</a></li>
-            </ul>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VOXE TV. Barcha huquqlar himoyalangan.</p>
         </div>
+    </footer>
 
-        <div class="footer-contact">
-            <h3>Yordam</h3>
-            <ul>
-                <li><a href="#">Savollar (FAQ)</a></li>
-                <li><a href="#">Aloqa</a></li>
-                <li><a href="#">Maxfiylik siyosati</a></li>
-            </ul>
-        </div>
-    </div>
+    <script>
+        function toggleLike(box) {
+            const icon = box.querySelector('i');
+            const isLiked = box.classList.contains('liked');
 
-    <div class="footer-bottom">
-        <p>&copy; 2026 VOXE TV. Barcha huquqlar himoyalangan.</p>
-    </div>
-</footer>
+            if (isLiked) {
+                box.classList.remove('liked');
+                icon.className = 'fa-regular fa-heart';
+            } else {
+                box.classList.add('liked');
+                icon.className = 'fa-solid fa-heart';
+            }
+        }
+    </script>
+
 </body>
 </html>

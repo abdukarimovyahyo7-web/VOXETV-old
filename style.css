@@ -20,18 +20,15 @@ body {
         height: 100%;
     }
 
-    /* NUQTA ANIMATSIYASI */
     .moving-dot {
         transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     }
 
-    /* Logotip ustiga sichqoncha borganda nuqta 125 dan 100 ga siljiydi */
     .voxetv-box:hover .moving-dot {
         cx: 100; 
-        fill: #E50914; /* Rangini ham o'zgartirsa bo'ladi (ixtiyoriy) */
+        fill: #E50914;
     }
 
-    /* Logotip ramkasi ham qizarishi uchun */
     .voxetv-box:hover rect:nth-of-type(1) {
         stroke: #E50914;
         transition: 0.3s;
@@ -67,19 +64,18 @@ nav ul li a:hover {
     color: #f51313;
 }
 
-/* Google Fonts ulaymiz (ixtiyoriy, chiroyli chiqishi uchun) */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
 
 .main-header {
     width: 100%;
     height: 80px;
-    background: rgba(0, 0, 0, 0.8); /* Qora shaffof fon */
-    backdrop-filter: blur(12px);    /* Orqa fonni xira qilish (Blur effekt) */
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    position: fixed;               /* Tepada qotib turishi uchun */
+    position: fixed;
     top: 0;
     left: 0;
-    z-index: 1000;                 /* Boshqa elementlardan ustun turishi uchun */
+    z-index: 1000;
     display: flex;
     align-items: center;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -95,7 +91,6 @@ nav ul li a:hover {
     align-items: center;
 }
 
-/* Logo stili */
 .logo {
     font-size: 40px;
     font-weight: 850;
@@ -104,7 +99,6 @@ nav ul li a:hover {
     cursor: pointer;
 }
 
-/* Menyular stili */
 .nav-menu ul {
     display: flex;
     list-style: none;
@@ -124,16 +118,14 @@ nav ul li a:hover {
     text-shadow: 0 0 10px rgba(245, 240, 240, 0.5);
 }
 
-/* Header dizayni */
 .hero-header {
     position: relative;
     width: 100%;
-    height: 100vh; /* Ekran bo'yi bilan teng */
-    /* Siz bergan rasm manzili */
-    background-image: url('https://a.ltrbxd.com/resized/sm/upload/vi/ms/z2/gw/inception-1200-1200-675-675-crop-000000.jpg?v=7e41f271da');
+    height: 100vh;
+    background-image: url('https://i.pinimg.com/1200x/3c/2a/e7/3c2ae7d209bcf3bf88f7d4fbbf7b35e0.jpg');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed; /* Parallax effekti */
+    background-attachment: fixed;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -141,7 +133,6 @@ nav ul li a:hover {
     overflow: hidden;
 }
 
-/* Rasmni biroz xiralashtirish va qoraytirish */
 .hero-overlay {
     position: absolute;
     top: 0;
@@ -152,7 +143,6 @@ nav ul li a:hover {
     z-index: 1;
 }
 
-/* Kontent stili */
 .hero-content {
     position: relative;
     z-index: 2;
@@ -161,7 +151,7 @@ nav ul li a:hover {
 }
 
 .hero-content h1 {
-    font-size: clamp(50px, 10vw, 90px); /* Ekran o'lchamiga qarab o'zgaradi */
+    font-size: clamp(50px, 10vw, 90px);
     font-weight: 900;
     letter-spacing: 15px;
     margin-bottom: 20px;
@@ -177,7 +167,6 @@ nav ul li a:hover {
     letter-spacing: 2px;
 }
 
-/* Tugma */
 .btn-danger {
     padding: 15px 45px;
     font-size: 16px;
@@ -197,7 +186,6 @@ nav ul li a:hover {
     box-shadow: 0 0 30px rgba(248, 197, 197, 0.541);
 }
 
-/* Pastga ishora (VAP) */
 .scroll-indicator {
     position: absolute;
     bottom: 40px;
@@ -215,7 +203,6 @@ nav ul li a:hover {
     60% {transform: translateX(-50%) translateY(-7px);}
 }
 
-/* 4. Filmlar grid tizimi */
 .movies-wrapper {
     padding: 60px 8%;
     text-align: center;
@@ -236,29 +223,21 @@ nav ul li a:hover {
     flex-wrap: wrap;
     justify-content: center;
     gap: 30px;
+    padding: 40px 20px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-/* 5. CARD DIZAYNI (Glassmorphism + Blur) */
 .movie-card {
     width: 300px;
     background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(15px); /* Xira qilish */
+    backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
     overflow: hidden;
     transition: 0.6s;
-}
-
-.movie-grid {
-    display: flex;          /* Cardlarni yonma-yon qiladi */
-    flex-wrap: wrap;       /* Ekran yetmaganda cardlarni pastki qatorga tushiradi */
-    justify-content: center; /* Cardlarni markazga tekislaydi */
-    gap: 30px;             /* Cardlar orasidagi masofa */
-    padding: 40px 20px;
-    width: 100%;
-    max-width: 1400px;     /* Sayt juda kengayib ketmasligi uchun */
-    margin: 0 auto;        /* Konteynerni o'rtaga oladi */
 }
 
 .movie-card:hover {
@@ -288,9 +267,15 @@ nav ul li a:hover {
     margin-bottom: 15px;
 }
 
-/* 6. Ko'rish tugmasi */
+/* === TUGMALAR QATORI === */
+.card-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 .play-btn {
-    width: 100%;
+    flex: 1;
     padding: 12px;
     background-color: #ff0000;
     color: #fff;
@@ -311,7 +296,41 @@ nav ul li a:hover {
     box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
 }
 
-/* Footer asosiy stili */
+/* === LIKE BUTTON === */
+.like-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2e2e2e;
+    border: 1.5px solid #444;
+    border-radius: 999px;
+    padding: 10px 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.like-box:hover {
+    background: #3a3a3a;
+}
+
+.like-box:active {
+    transform: scale(0.93);
+}
+
+.like-box i {
+    font-size: 17px;
+    color: #aaa;
+    transition: color 0.2s, transform 0.15s;
+}
+
+.like-box.liked i {
+    color: #e63946;
+    transform: scale(1.2);
+}
+
+/* Footer */
 .site-footer {
     background-color: #080808;
     color: #fff;
@@ -325,12 +344,11 @@ nav ul li a:hover {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr; /* 3 ta ustun */
+    grid-template-columns: 2fr 1fr 1fr;
     gap: 50px;
     margin-bottom: 50px;
 }
 
-/* Brend qismi */
 .footer-brand .logo {
     font-size: 28px;
     font-weight: 900;
@@ -345,7 +363,6 @@ nav ul li a:hover {
     font-size: 14px;
 }
 
-/* Ijtimoiy tarmoqlar */
 .social-icons {
     display: flex;
     gap: 15px;
@@ -365,11 +382,10 @@ nav ul li a:hover {
 }
 
 .social-icons a:hover {
-    background: #0056ff; /* Ko'k rang */
+    background: #0056ff;
     transform: translateY(-5px);
 }
 
-/* Havolalar (Menyu) */
 .footer-links h3, .footer-contact h3 {
     font-size: 18px;
     margin-bottom: 25px;
@@ -406,7 +422,6 @@ nav ul li a:hover {
     padding-left: 8px;
 }
 
-/* Eng pastki qism */
 .footer-bottom {
     text-align: center;
     padding-top: 25px;
@@ -418,10 +433,9 @@ nav ul li a:hover {
     font-size: 13px;
 }
 
-/* Mobil qurilmalar uchun */
 @media (max-width: 768px) {
     .footer-container {
-        grid-template-columns: 1fr; /* Hammasi bir qator bo'lib qoladi */
+        grid-template-columns: 1fr;
         text-align: center;
     }
     
